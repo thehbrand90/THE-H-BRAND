@@ -9,7 +9,7 @@ const navItems: NavItem[] = [
   { label: 'ABOUT', path: '/about' },
   { label: 'PROCESS', path: '/process' },
   { label: 'PORTFOLIO', path: '/portfolio' },
-  { label: 'REVIEW', path: '/reviews' },
+  { label: 'REVIEW', path: '/reviews', href: 'https://thehbrand-reviews.netlify.app/' },
   { label: 'CONTACT', path: '/contact' },
 ];
 
@@ -80,14 +80,26 @@ const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center gap-10 lg:gap-12">
             {navItems.map((item) => {
               const active = location.pathname.startsWith(item.path);
+              const className = `relative font-montserrat text-[11px] font-medium tracking-[0.24em] transition-colors duration-300 link-underline ${
+                active ? 'text-brand-clay' : textColor
+              } ${overHero && !active ? 'hover:text-white/70' : 'hover:text-brand-clay'}`;
+
+              if (item.href) {
+                return (
+                  <a
+                    key={item.path}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
+
               return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`relative font-montserrat text-[11px] font-medium tracking-[0.24em] transition-colors duration-300 link-underline ${
-                    active ? 'text-brand-clay' : textColor
-                  } ${overHero && !active ? 'hover:text-white/70' : 'hover:text-brand-clay'}`}
-                >
+                <Link key={item.path} to={item.path} className={className}>
                   {item.label}
                 </Link>
               );
@@ -125,26 +137,48 @@ const Navbar: React.FC = () => {
       >
         <div className="h-full flex flex-col justify-between px-7 pt-28 pb-10">
           <div className="flex flex-col">
-            {navItems.map((item, i) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="group flex items-baseline gap-4 py-4 border-b border-brand-line/60"
-                style={{
-                  transitionDelay: `${80 + i * 45}ms`,
-                  transition: 'opacity 500ms, transform 500ms',
-                  opacity: isMenuOpen ? 1 : 0,
-                  transform: isMenuOpen ? 'none' : 'translateY(12px)',
-                }}
-              >
-                <span className="font-montserrat text-[9px] tracking-[0.2em] text-brand-clay">
-                  0{i + 1}
-                </span>
-                <span className="text-2xl font-light tracking-[0.06em] text-brand-ink group-hover:text-brand-clay transition-colors">
-                  {item.label}
-                </span>
-              </Link>
-            ))}
+            {navItems.map((item, i) => {
+              const itemClassName =
+                'group flex items-baseline gap-4 py-4 border-b border-brand-line/60';
+              const itemStyle = {
+                transitionDelay: `${80 + i * 45}ms`,
+                transition: 'opacity 500ms, transform 500ms',
+                opacity: isMenuOpen ? 1 : 0,
+                transform: isMenuOpen ? 'none' : 'translateY(12px)',
+              };
+              const body = (
+                <>
+                  <span className="font-montserrat text-[9px] tracking-[0.2em] text-brand-clay">
+                    0{i + 1}
+                  </span>
+                  <span className="text-2xl font-light tracking-[0.06em] text-brand-ink group-hover:text-brand-clay transition-colors">
+                    {item.label}
+                  </span>
+                </>
+              );
+
+              if (item.href) {
+                return (
+                  <a
+                    key={item.path}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={itemClassName}
+                    style={itemStyle}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {body}
+                  </a>
+                );
+              }
+
+              return (
+                <Link key={item.path} to={item.path} className={itemClassName} style={itemStyle}>
+                  {body}
+                </Link>
+              );
+            })}
             <Link
               to="/admin"
               className="mt-6 font-montserrat text-[10px] tracking-[0.22em] text-brand-gray"

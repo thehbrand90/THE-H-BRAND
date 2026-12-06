@@ -76,16 +76,31 @@ const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2 font-montserrat text-[10px] tracking-[0.18em] text-white/60">
               {[
-                { to: '/about', label: 'ABOUT' },
-                { to: '/process', label: 'PROCESS' },
-                { to: '/portfolio', label: 'PORTFOLIO' },
-                { to: '/reviews', label: 'REVIEW' },
-                { to: '/contact', label: 'CONTACT' },
+                { to: '/about', label: 'ABOUT', external: false },
+                { to: '/process', label: 'PROCESS', external: false },
+                { to: '/portfolio', label: 'PORTFOLIO', external: false },
+                {
+                  to: 'https://thehbrand-reviews.netlify.app/',
+                  label: 'REVIEW',
+                  external: true,
+                },
+                { to: '/contact', label: 'CONTACT', external: false },
               ].map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className="hover:text-white transition-colors">
-                    {item.label}
-                  </Link>
+                <li key={item.label}>
+                  {item.external ? (
+                    <a
+                      href={item.to}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link to={item.to} className="hover:text-white transition-colors">
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

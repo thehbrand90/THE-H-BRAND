@@ -3,6 +3,8 @@ import { ReactNode } from 'react';
 export interface NavItem {
   label: string;
   path: string;
+  // Absolute URL for menu entries that leave the site (opened in a new tab).
+  href?: string;
 }
 
 export interface Review {
