@@ -48,10 +48,15 @@ const Bio: React.FC = () => {
             <span className="bio-bar" aria-hidden="true" />
             <span>Portfolio</span>
           </Link>
-          <Link to="/reviews" className="bio-menu-link">
+          <a
+            href="https://thehbrand-reviews.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bio-menu-link"
+          >
             <span className="bio-bar" aria-hidden="true" />
             <span>Reviews</span>
-          </Link>
+          </a>
         </nav>
 
         <footer className="bio-foot bio-enter" style={{ animationDelay: '400ms' }}>
